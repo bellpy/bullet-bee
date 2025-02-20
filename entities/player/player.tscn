@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://byx8miqnunpfq"]
+
+[ext_resource type="Script" path="res://entities/player/player.gd" id="1_lcvlw"]
+[ext_resource type="Texture2D" uid="uid://bibevd1cmwtxh" path="res://assets/sprites/bee.png" id="2_b120k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c0qkc"]
+size = Vector2(49, 48)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_lcvlw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["player"]]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_b120k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_c0qkc")
+
+[node name="FiringPosition" type="Marker2D" parent="."]
+position = Vector2(0, -32)
+
+[node name="FireDelayTimer" type="Timer" parent="."]
+one_shot = true
