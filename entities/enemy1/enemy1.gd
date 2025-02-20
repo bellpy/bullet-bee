@@ -18,6 +18,7 @@ func _ready():
 		var pos = Vector2(radius, 0).rotated(step * i)
 		spawn_point.position = pos
 		spawn_point.rotation = pos.angle()
+		rotater.add_child(spawn_point)
 
 	shoot_timer.wait_time = shooter_timer_wait_time
 	shoot_timer.start()
