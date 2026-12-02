@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bdyg6icf2s2oi"]
+
+[ext_resource type="PackedScene" uid="uid://x5pgteolmdjc" path="res://scenes/level1.tscn" id="1_base"]
+
+[node name="Level3" unique_id=981563392 instance=ExtResource("1_base")]
+level_number = 3
+
+[node name="Sprite2D" parent="Hearts" parent_id_path=PackedInt32Array(1575234275) index="0" unique_id=1778909374]
+position = Vector2(899.00006, 291)
+
+[node name="Sprite2D2" parent="Hearts" parent_id_path=PackedInt32Array(1575234275) index="1" unique_id=99684452]
+position = Vector2(953.0001, 292)
+
+[node name="Sprite2D3" parent="Hearts" parent_id_path=PackedInt32Array(1575234275) index="2" unique_id=2066174907]
+position = Vector2(1009.99994, 291.00003)
+scale = Vector2(0.2199519, 0.21875)
+
+[node name="Sprite2D4" parent="Hearts" parent_id_path=PackedInt32Array(1575234275) index="3" unique_id=1230438990]
+position = Vector2(1066.0001, 291)

@@ -1,14 +1,14 @@
 extends Area2D
 
-var speed: float = 500
+@export var speed: float = 650.0
+@export var damage: float = 1.0
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	position.y -= speed * delta
+	if not Game.PLAY_RECT.grow(10.0).has_point(global_position):
+		queue_free()
 
-func _on_visible_on_screen_notifier_2d_screen_exited():
-	queue_free()
-
-func _on_body_entered(body):
-	if body.is_in_group("player"):
-		return
-	queue_free()
+func _on_area_entered(area: Area2D) -> void:
+	if area.has_method("take_damage"):
+		area.take_damage(damage)
+		queue_free()

@@ -1,13 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://b7otbtd0s0a25"]
+[gd_scene load_steps=3 format=3 uid="uid://b7otbtd0s0a25"]
 
 [ext_resource type="Script" path="res://entities/bullet/enemy_bullet.gd" id="1_ilk5j"]
 [ext_resource type="Texture2D" uid="uid://ucdljdle2bxf" path="res://assets/sprites/enemy_bullet.png" id="2_kaxgs"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_apjfx"]
-radius = 11.0
-height = 32.0
+radius = 8.0
+height = 22.0
 
-[node name="EnemyBullet" type="Area2D"]
+[node name="EnemyBullet" type="Area2D" groups=["enemy_bullet"]]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
 script = ExtResource("1_ilk5j")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -15,10 +18,5 @@ texture_filter = 1
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_kaxgs")
 
-[node name="KillTimer" type="Timer" parent="."]
-wait_time = 10.0
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_apjfx")
-
-[connection signal="timeout" from="KillTimer" to="." method="_on_kill_timer_timeout"]

@@ -1,14 +1,9 @@
-extends Node2D
+extends Area2D
 
-const speed = 250
+var speed: float = 250.0
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	position += transform.x * speed * delta
-
-func _on_kill_timer_timeout() -> void:
-	queue_free()
+	# free once it leaves the play area
+	if not Game.PLAY_RECT.grow(40.0).has_point(position):
+		queue_free()
